@@ -112,9 +112,10 @@ addEventListener('pagehide', () => setSound(false));
 // Keep real watch links for modified clicks and browsers without a dialog.
 const player = select('#player');
 const playing = select('#playing');
-for (const link of document.querySelectorAll('.video-frame')) {
+for (const link of document.querySelectorAll('.video-frame, .gpu-episode')) {
   const id = new URL(link.href).searchParams.get('v');
-  link.querySelector('img').addEventListener(
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.querySelector('img[src$="maxresdefault.jpg"]')?.addEventListener(
     'error',
     (event) => {
       event.target.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
@@ -125,7 +126,8 @@ for (const link of document.querySelectorAll('.video-frame')) {
     if (!player.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     setSound(false);
-    select('#playing-title').textContent = link.parentElement.querySelector('h3').textContent;
+    const title = link.querySelector('strong') || link.parentElement.querySelector('h3');
+    select('#playing-title').textContent = title.textContent;
     playing.href = link.href;
     const frame = document.createElement('iframe');
     frame.title = select('#playing-title').textContent;
