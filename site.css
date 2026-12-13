@@ -114,10 +114,13 @@ html:not(.js) .workshop button { display: none }
 .medal { top: 2%; width: 9%; height: 14%; color: #2366ac }
 .record-medal { left: 1.7% }
 .ioi-medal { left: 11.2%; color: #ff5021 }
-.medal svg { width: 100%; height: 100%; transform-origin: top; transition: transform .2s }
-.medal:is(:hover,:focus-visible) svg { transform: rotate(-6deg) scale(1.05) }
+.medal svg {
+  width: 100%; height: 66%; margin: auto;
+  filter: saturate(.32); opacity: .85;
+  transition: filter .2s, opacity .2s;
+}
+.medal:is(:hover,:focus-visible) svg { filter: none; opacity: 1 }
 .spot.medal::after { top: 100%; bottom: auto; left: 0; transform: none }
-.dark .medal svg { filter: drop-shadow(0 0 1px #fff5cb) }
 .gpu-episode {
   display: flex; align-items: center; gap: 14px; padding: 16px 0;
   border-top: 1px solid var(--rule); font-size: 16px; line-height: 1.3;
