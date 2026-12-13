@@ -158,8 +158,17 @@ canvas { display: block; image-rendering: pixelated }
   display: grid; place-items: center; z-index: 1;
 }
 .note { max-width: 540px; padding: clamp(20px,4vw,36px); font-size: 17px }
-.note h2 { font-size: clamp(25px,4vw,32px); margin-right: 30px }
+.note h2 { text-wrap: balance; font-size: clamp(25px,4vw,32px); margin-right: 30px }
+.note h3 { margin-top: 22px; font-size: 20px }
 .note p { margin-top: 16px }
+.scores { font-size: 15px; line-height: 1.5; margin-top: 14px }
+.scores dt { padding-right: 4.5em }
+.scores dd { margin: -1.5em 0 12px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600 }
+.scores dd::after {
+  content: ''; display: block; height: 8px; margin-top: 5px;
+  background: linear-gradient(to right, var(--bar-color, var(--muted)) calc(var(--score) / 600 * 100%), var(--rule) 0);
+}
+.scores dd:first-of-type { --bar-color: var(--sun) }
 .note button, .retreat button { min-height: 40px }
 .close { position: absolute; right: 10px; top: 10px; width: 40px; font-size: 30px; line-height: 1; z-index: 1 }
 .references { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 24px; font-weight: 550; font-size: 15px }

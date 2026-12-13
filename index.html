@@ -55,7 +55,7 @@
   </script>
 
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=2">
+  <link rel="stylesheet" href="site.css?v=3">
   <link rel="preconnect" href="https://i.ytimg.com">
 
   <script>
@@ -137,10 +137,10 @@
           <canvas width="128" height="96" aria-hidden="true"></canvas>
         </button>
         <button class="spot board" aria-label="My whiteboard" data-panel="lesson"></button>
-        <button class="spot dna" aria-label="Parabricks" data-panel="company"></button>
+        <button class="spot dna" aria-label="DNA world record" data-panel="company"></button>
         <button class="spot disc" aria-label="Switch color theme"></button>
         <button class="spot shelf" aria-label="Reading list" data-panel="reading"></button>
-        <button class="spot gpu" aria-label="GPU story" data-panel="company"></button>
+        <button class="spot gpu" aria-label="IOI gold-level AI" data-panel="ioi"></button>
         <a class="spot mic" aria-label="Podcasts" href="#podcasts"></a>
         <a class="spot camera" aria-label="Persian videos" href="#videos"></a>
         <a class="spot portrait-link" aria-label="About me" href="#about"></a>
@@ -195,13 +195,33 @@
 
     <dialog id="company" class="note" aria-labelledby="company-title">
       <button class="close" aria-label="Close">×</button>
-      <h2 id="company-title">Why “Parabricks”?</h2>
+      <h2 id="company-title">A genome in 5 hours and 2 minutes</h2>
+      <p>In 2021, I worked with Euan Ashley and his team at Stanford on a project that set a <strong>Guinness World Record</strong> for the fastest DNA sequencing technique.</p>
+      <h3>How I got into genomics</h3>
       <p>When Ankit Sethia and I were PhD students at Michigan, we imagined a set of building blocks that programmers could use to run code in parallel on GPUs. Parallel + bricks. The name stuck.</p>
       <p>The idea changed. People wanted us to solve a problem for them. We explored self-driving cars before we found our way to genomics, where labs were waiting days for results.</p>
       <p>We built software to speed up genome analysis. In 2020, NVIDIA acquired Parabricks.</p>
       <div class="references">
+        <a href="https://www.guinnessworldrecords.com/news/commercial/2022/5/a-new-frontier-fastest-ever-dna-sequencing-technique-achieved-702401">Guinness World Records and team photo</a>
         <a href="https://www.youtube.com/watch?v=Nqxn6DsKMZk&amp;t=722s">My story in Persian</a>
         <a href="https://innovationpartnerships.umich.edu/stories/parabricks-finds-a-niche-to-target-its-computing-power/">Michigan’s profile</a>
+      </div>
+    </dialog>
+
+    <dialog id="ioi" class="note" aria-labelledby="ioi-title">
+      <button class="close" aria-label="Close">×</button>
+      <h2 id="ioi-title">Could our AI score gold?</h2>
+      <p>At NVIDIA, we trained Nemotron to solve competitive programming problems. During the 2026 International Olympiad in Informatics (IOI), we ran it alongside the contestants, with the same time limits, submission rules and no internet access.</p>
+      <p>Our run was unofficial. When the IOI team graded our solutions, Nemotron’s score was above both the gold-medal threshold and the top contestant’s score.</p>
+      <h3>IOI 2026 scores out of 600</h3>
+      <dl class="scores" aria-label="IOI 2026 scores out of 600">
+        <dt>Our Nemotron model</dt><dd style="--score: 535.4">535.4</dd>
+        <dt>Top contestant</dt><dd style="--score: 498.27">498.27</dd>
+        <dt>Gold-medal threshold</dt><dd style="--score: 361.12">361.12</dd>
+      </dl>
+      <div class="references">
+        <a href="https://x.com/NVIDIAAI/status/2096032566310789528">NVIDIA’s announcement</a>
+        <a href="https://arxiv.org/abs/2609.02849">Our research paper</a>
       </div>
     </dialog>
 
@@ -209,11 +229,11 @@
       <button class="close" aria-label="Close">×</button>
       <h2 id="reading-title">How I read a paper</h2>
       <p>What do you want to get out of it? If you just want the big idea, try reading the abstract, skimming the headings and jumping straight to the conclusion.</p>
-      <p>In episode 46 I walk through S. Keshav’s three-pass method and use the BERT paper as an example.</p>
+      <p>In episode 46 I walk through S. Keshav’s three-pass method. To try it yourself, take a look at our paper on training language models for coding competitions.</p>
       <div class="references">
         <a href="https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf">How to Read a Paper (PDF)</a>
-        <a href="https://arxiv.org/abs/1810.04805">BERT</a>
         <a href="https://www.youtube.com/watch?v=z6hFMzmDCSM">Watch episode 46 in Persian</a>
+        <a href="https://arxiv.org/abs/2609.02849">How Nemotron reached gold level at IOI</a>
       </div>
     </dialog>
 
@@ -304,6 +324,8 @@
         </div>
         <ol class="list">
           <li><span class="when">Now</span><span class="what">Generative AI at NVIDIA</span></li>
+          <li><span class="when">2026</span><a class="what" href="https://x.com/NVIDIAAI/status/2096032566310789528">Nemotron surpassed the IOI gold-medal threshold ↗</a></li>
+          <li><span class="when">2021</span><a class="what" href="https://www.guinnessworldrecords.com/news/commercial/2022/5/a-new-frontier-fastest-ever-dna-sequencing-technique-achieved-702401">Guinness World Record for DNA sequencing with Stanford ↗</a></li>
           <li><span class="when">2020</span><span class="what">Parabricks acquired by NVIDIA</span></li>
           <li><span class="when">2016</span><span class="what">Co-founded Parabricks, CEO</span></li>
           <li><span class="when">2014</span><span class="what">PhD, University of Michigan</span></li>
