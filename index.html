@@ -55,7 +55,7 @@
   </script>
 
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=2">
   <link rel="preconnect" href="https://i.ytimg.com">
 
   <script>
@@ -69,14 +69,15 @@
     })();
   </script>
 
-  <script src="site.js" defer></script>
+  <script src="workshop.js" defer></script>
+  <script src="site.js?v=2" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap bar">
       <a class="brand" href="#top" aria-label="Mehrzad Samadi, home">
-        <img src="assets/mark.svg" width="58" height="28" alt="">
+        <img src="assets/mark.svg" width="58" height="28" alt=""><span>Mehrzad Samadi</span>
       </a>
       <nav id="navigation" aria-label="Primary">
         <a href="#videos">Videos</a>
@@ -104,13 +105,12 @@
 
   <main id="main">
     <section class="intro" aria-label="Introduction">
-      <div class="view">
-        <canvas aria-hidden="true" width="620" height="360"></canvas>
-        <button hidden class="disc" aria-label="Switch color theme"></button>
-      </div>
       <div class="wrap">
-        <h1>Mehrzad<br>Samadi<span></span></h1>
-        <p>I work on generative AI at <strong>NVIDIA</strong>. I co&#8209;founded <a href="#about">Parabricks</a> and make videos about AI in Persian.</p>
+        <h1>Hi, I’m <br>Mehrzad<span></span></h1>
+        <p class="hello" lang="fa" dir="rtl">سلام، من مهرزاد صمدی‌ام.</p>
+        <p>I like to build things to figure out how they work. Then I share what I learn.</p>
+        <p>Sometimes that turns into a company like <a href="#about">Parabricks</a>. Sometimes it’s a tiny AI playing Snake.</p>
+        <p>These days I work on generative AI at <strong>NVIDIA</strong> and make <a href="#videos">videos in Persian</a>.</p>
         <div class="actions">
           <a class="btn" href="https://www.youtube.com/@mehrzad.samadi?sub_confirmation=1" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
@@ -127,7 +127,102 @@
           </a>
         </div>
       </div>
+      <div class="workshop" role="group" aria-label="Explore Mehrzad’s illustrated workshop">
+        <canvas aria-hidden="true" class="weather" width="368" height="267"></canvas>
+        <button hidden id="explore" aria-pressed="false">
+          <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 1h2v2h3v2h3v2h3v2h3v2h3v2h-7l4 6-4 2-4-7-6 5z"/></svg>
+          <span>Explore<span> my desk</span></span>
+        </button>
+        <button class="spot monitor" aria-label="Snake experiment" data-panel="experiment">
+          <canvas width="128" height="96" aria-hidden="true"></canvas>
+        </button>
+        <button class="spot board" aria-label="My whiteboard" data-panel="lesson"></button>
+        <button class="spot dna" aria-label="Parabricks" data-panel="company"></button>
+        <button class="spot disc" aria-label="Switch color theme"></button>
+        <button class="spot shelf" aria-label="Reading list" data-panel="reading"></button>
+        <button class="spot gpu" aria-label="GPU story" data-panel="company"></button>
+        <a class="spot mic" aria-label="Podcasts" href="#podcasts"></a>
+        <a class="spot camera" aria-label="Persian videos" href="#videos"></a>
+        <a class="spot portrait-link" aria-label="About me" href="#about"></a>
+        <button class="spot mug" aria-label="Coffee break" data-panel="break"></button>
+      </div>
     </section>
+
+    <dialog id="experiment" class="note" aria-labelledby="snake-title">
+      <button class="close" aria-label="Close">×</button>
+      <h2 id="snake-title">My AI learned to cheat.</h2>
+      <p>I trained a tiny language model to play Snake. In one run, the model learned a great way to earn a high reward without eating many apples. Watch what it does after the first one.</p>
+      <div class="runs" role="group" aria-label="Training replay">
+        <button aria-pressed="true" data-run="loop">Going in circles</button>
+        <button aria-pressed="false" data-run="game">Eating apples</button>
+      </div>
+      <div class="replay">
+        <canvas width="128" height="96" aria-label="Recorded moves from an eight by eight Snake board"></canvas>
+        <div>
+          <button id="playback">Pause</button>
+          <input type="range" id="move" min="0" value="0" aria-label="Replay frame">
+        </div>
+      </div>
+      <p id="outcome"></p>
+      <div class="references">
+        <a href="https://www.youtube.com/watch?v=vchyxAZZPIo">Watch episode 50 in Persian</a>
+        <a href="https://github.com/mehrzads/RL/tree/main/llm">Experiment code</a>
+      </div>
+    </dialog>
+
+    <dialog id="lesson" class="note" aria-labelledby="lesson-title">
+      <button class="close" aria-label="Close">×</button>
+      <h2 id="lesson-title">Which way would you go?</h2>
+      <p>Here’s a board from my reinforcement learning talk. My tiny GPT reads each square as a word. Its next word is a direction.</p>
+      <div class="prediction">
+        <canvas aria-label="Snake faces right with an apple two squares ahead" width="96" height="96"></canvas>
+        <div>
+          <strong>The model’s prediction</strong>
+          <ol>
+            <li>Right <span>96%</span></li>
+            <li>Up <span>2%</span></li>
+            <li>Down <span>2%</span></li>
+            <li>Left <span>≈ 0%</span></li>
+          </ol>
+        </div>
+      </div>
+      <p>Even on a board this simple, there’s a chance it’ll take a detour. That’s how two games can start in exactly the same place and end up very different.</p>
+      <div class="references">
+        <a href="https://www.youtube.com/watch?v=vchyxAZZPIo">Watch episode 50 in Persian</a>
+        <a href="https://github.com/mehrzads/slides">Browse my slides</a>
+      </div>
+    </dialog>
+
+    <dialog id="company" class="note" aria-labelledby="company-title">
+      <button class="close" aria-label="Close">×</button>
+      <h2 id="company-title">Why “Parabricks”?</h2>
+      <p>When Ankit Sethia and I were PhD students at Michigan, we imagined a set of building blocks that programmers could use to run code in parallel on GPUs. Parallel + bricks. The name stuck.</p>
+      <p>The idea changed. People wanted us to solve a problem for them. We explored self-driving cars before we found our way to genomics, where labs were waiting days for results.</p>
+      <p>We built software to speed up genome analysis. In 2020, NVIDIA acquired Parabricks.</p>
+      <div class="references">
+        <a href="https://www.youtube.com/watch?v=Nqxn6DsKMZk&amp;t=722s">My story in Persian</a>
+        <a href="https://innovationpartnerships.umich.edu/stories/parabricks-finds-a-niche-to-target-its-computing-power/">Michigan’s profile</a>
+      </div>
+    </dialog>
+
+    <dialog id="reading" class="note" aria-labelledby="reading-title">
+      <button class="close" aria-label="Close">×</button>
+      <h2 id="reading-title">How I read a paper</h2>
+      <p>What do you want to get out of it? If you just want the big idea, try reading the abstract, skimming the headings and jumping straight to the conclusion.</p>
+      <p>In episode 46 I walk through S. Keshav’s three-pass method and use the BERT paper as an example.</p>
+      <div class="references">
+        <a href="https://web.stanford.edu/class/ee384m/Handouts/HowtoReadPaper.pdf">How to Read a Paper (PDF)</a>
+        <a href="https://arxiv.org/abs/1810.04805">BERT</a>
+        <a href="https://www.youtube.com/watch?v=z6hFMzmDCSM">Watch episode 46 in Persian</a>
+      </div>
+    </dialog>
+
+    <dialog id="break" class="retreat" aria-label="Coffee break in the mountains">
+      <button class="close" aria-label="Close">×</button>
+      <canvas width="620" height="360" aria-hidden="true"></canvas>
+      <button class="light" aria-label="Switch color theme"></button>
+      <button class="music" aria-pressed="false">Sound off</button>
+    </dialog>
 
     <section id="videos" class="block">
       <div class="wrap">
@@ -163,7 +258,7 @@
             <p class="video-fa" lang="fa" dir="rtl">کلاد کد چطور کار می‌کنه</p>
           </article>
         </div>
-        <dialog aria-labelledby="playing-title">
+        <dialog id="player" aria-labelledby="playing-title">
           <div class="player-head">
             <strong id="playing-title"></strong>
             <a id="playing" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>

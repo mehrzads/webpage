@@ -3,9 +3,15 @@
 [mehrzad.ai](https://mehrzad.ai) is a static site served by GitHub Pages. Preview it locally with `python3 -m http.server --bind 127.0.0.1` and open [localhost:8000](http://localhost:8000). There is no build step for the site.
 
 - See [Updating the videos](UPDATE_VIDEOS.md) for the episode workflow.
-- The sun and moon switch themes. The browser remembers the selection. The animated layer respects reduced motion and stops when the scene leaves the viewport.
+- The workshop window switches themes. The coffee mug opens the full mountain scene. The browser remembers the selection. The animated layer respects reduced motion and stops when the scene leaves the viewport.
 - The sound control starts a generative score using Web Audio. Opening an episode stops the music.
 - The Geist and Vazirmatn font subsets and licenses are in `assets/fonts`.
+
+## Workshop
+
+The two workshop illustrations use the homepage portrait as a reference. Each object has a corresponding link or button in `index.html`. Positions in `site.css` are percentages of the illustration. Check both themes when changing the artwork.
+
+`workshop.js` replays the head and apple positions from [episode 50’s game and hook recordings](https://github.com/mehrzads/slides/tree/main/50_reinforcement_learning/clips). The board on the whiteboard uses the move probabilities from the same slide deck. No model runs in the browser.
 
 ## Regenerating the landscape
 

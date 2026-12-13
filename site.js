@@ -1,8 +1,9 @@
 const root = document.documentElement;
 const select = (selector) => document.querySelector(selector);
 const theme = select('#theme-toggle');
-const disc = select('.disc');
-disc.hidden = false;
+const disc = select('.light');
+const windowButton = select('.disc');
+windowButton.addEventListener('click', () => theme.click());
 disc.addEventListener('click', () => theme.click());
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,8 +12,8 @@ select('#current-year').textContent = new Date().getFullYear();
 function setTheme(dark) {
   root.classList.toggle('dark', dark);
   theme.setAttribute('aria-label', dark ? 'Switch to day' : 'Switch to night');
-  disc.title = theme.getAttribute('aria-label');
-  disc.setAttribute('aria-label', disc.title);
+  windowButton.setAttribute('aria-label', theme.getAttribute('aria-label'));
+  disc.setAttribute('aria-label', theme.getAttribute('aria-label'));
   select('meta[name="theme-color"]').content = dark ? '#151820' : '#f8f6ed';
   drawScene();
 }
@@ -98,14 +99,18 @@ function setSound(enabled) {
     audio = null;
   }
   sound.setAttribute('aria-pressed', String(enabled));
-  select('#sound-label').textContent = enabled ? 'Sound on' : 'Sound off';
+  select('.music').setAttribute('aria-pressed', String(enabled));
+  select('.music').textContent = select('#sound-label').textContent = enabled
+    ? 'Sound on'
+    : 'Sound off';
 }
-sound.hidden = !window.AudioContext;
+select('.music').hidden = sound.hidden = !window.AudioContext;
+select('.music').addEventListener('click', () => sound.click());
 sound.addEventListener('click', () => setSound(!audio));
 addEventListener('pagehide', () => setSound(false));
 
 // Keep real watch links for modified clicks and browsers without a dialog.
-const player = select('dialog');
+const player = select('#player');
 const playing = select('#playing');
 for (const link of document.querySelectorAll('.video-frame')) {
   const id = new URL(link.href).searchParams.get('v');
@@ -132,14 +137,14 @@ for (const link of document.querySelectorAll('.video-frame')) {
     player.showModal();
   });
 }
-select('dialog button').addEventListener('click', () => player.close());
+select('#player button').addEventListener('click', () => player.close());
 player.addEventListener('click', (event) => {
   if (event.target === player) player.close();
 });
 player.addEventListener('close', () => player.querySelector('iframe')?.remove());
 
 // A transparent layer over the static print, in the same pixel coordinates.
-const canvas = select('.view canvas');
+const canvas = select('.retreat canvas');
 const brush = canvas.getContext('2d');
 const flock = [
   [201, 96, 5],
@@ -223,3 +228,4 @@ new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   animate();
 }).observe(canvas);
+setupWorkshop(select, root, motion);
