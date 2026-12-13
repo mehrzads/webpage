@@ -9,9 +9,8 @@
   <link rel="canonical" href="https://mehrzad.ai/" />
   <meta name="robots" content="index, follow">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-weight='600' font-size='36' text-anchor='middle' fill='%23fafafa'%3EM%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f8f6ed">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
@@ -56,9 +55,8 @@
   }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Vazirmatn:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
   <link rel="preconnect" href="https://i.ytimg.com">
 
   <script>
@@ -72,309 +70,115 @@
     })();
   </script>
 
-  <style>
-    :root {
-      --bg: #fafafa;
-      --surface: #f0f0f0;
-      --text: #0a0a0a;
-      --muted: #636363;
-      --faint: #8f8f8f;
-      --rule: #e4e4e4;
-      --header-bg: rgba(250, 250, 250, 0.72);
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-      --fa: 'Vazirmatn', Tahoma, sans-serif;
-    }
-    html.dark {
-      --bg: #0a0a0a;
-      --surface: #171717;
-      --text: #ededed;
-      --muted: #a1a1a1;
-      --faint: #707070;
-      --rule: #262626;
-      --header-bg: rgba(10, 10, 10, 0.72);
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-    body {
-      font-family: var(--sans);
-      font-size: 16px;
-      line-height: 1.65;
-      background: var(--bg);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      font-feature-settings: 'cv11', 'ss01';
-    }
-    ::selection { background: var(--text); color: var(--bg); }
-    a { color: inherit; }
-    img { display: block; max-width: 100%; }
-    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px; }
-    [lang="fa"] { font-family: var(--fa); }
-
-    .wrap { max-width: 680px; margin: 0 auto; padding: 0 24px; }
-
-    .skip-link {
-      position: absolute; left: -9999px; top: 0; z-index: 20;
-      background: var(--text); color: var(--bg); padding: 10px 16px;
-    }
-    .skip-link:focus { left: 0; }
-
-    /* ---------- Header ---------- */
-    .site-header {
-      position: sticky; top: 0; z-index: 10;
-      background: var(--header-bg);
-      -webkit-backdrop-filter: saturate(180%) blur(12px);
-      backdrop-filter: saturate(180%) blur(12px);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease;
-    }
-    .site-header.scrolled { border-bottom-color: var(--rule); }
-    .site-header .wrap {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      height: 56px;
-    }
-    .name-mark { font-weight: 600; font-size: 0.95rem; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; }
-    .site-header nav { display: flex; align-items: center; gap: 22px; }
-    .site-header nav a { font-size: 0.9rem; color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
-    .site-header nav a:hover { color: var(--text); }
-    .theme-toggle {
-      display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center;
-      color: var(--muted); border-radius: 50%; margin-right: -6px;
-    }
-    .theme-toggle:hover { color: var(--text); }
-    .theme-toggle svg { width: 17px; height: 17px; }
-    .icon-sun { display: none; }
-    html.dark .icon-sun { display: block; }
-    html.dark .icon-moon { display: none; }
-
-    /* ---------- Intro ---------- */
-    .intro { padding: 72px 0 24px; }
-    .intro-head { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
-    .avatar img {
-      width: 64px; height: 64px; border-radius: 50%;
-      object-fit: cover; object-position: 50% 30%; transform: scaleX(-1);
-    }
-    .intro h1 { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
-    .intro .role { color: var(--muted); font-size: 0.95rem; }
-    .lede { font-size: 1.05rem; }
-    .lede + .lede { margin-top: 14px; }
-    .lede.muted { color: var(--muted); }
-    .lede a, .prose a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; transition: text-decoration-color 0.15s ease; }
-    .lede a:hover, .prose a:hover { text-decoration-color: currentColor; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 32px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 9px 16px; border-radius: 999px;
-      background: var(--text); color: var(--bg);
-      font-weight: 500; font-size: 0.9rem; text-decoration: none;
-      transition: opacity 0.15s ease;
-    }
-    .btn:hover { opacity: 0.82; }
-    .btn svg { width: 16px; height: 16px; fill: currentColor; }
-    .text-link { font-size: 0.9rem; color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
-    .text-link:hover { color: var(--text); }
-
-    /* ---------- Sections ---------- */
-    section.block { padding: 64px 0 0; }
-    .block-head {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-    .block-head h2 { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
-
-    /* ---------- Videos ---------- */
-    .video-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 20px; }
-    .video-card.featured { grid-column: 1 / -1; }
-    .video-frame {
-      position: relative; display: block; width: 100%; aspect-ratio: 16 / 9;
-      overflow: hidden; border-radius: 10px; background: var(--surface);
-    }
-    .video-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease, opacity 0.2s ease; }
-    .video-frame:hover img { transform: scale(1.02); }
-    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .play-badge {
-      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.92);
-      width: 52px; height: 52px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.9); color: #0a0a0a;
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease;
-      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-    }
-    .play-badge svg { width: 20px; height: 20px; margin-left: 3px; fill: currentColor; }
-    .video-frame:hover .play-badge, .video-frame:focus-visible .play-badge { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    @media (hover: none) { .play-badge { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
-    .video-body { margin-top: 12px; }
-    .video-body h3 { font-size: 0.95rem; font-weight: 500; line-height: 1.4; letter-spacing: -0.005em; }
-    .video-card.featured .video-body h3 { font-size: 1.05rem; }
-    .video-fa { color: var(--muted); font-size: 0.9rem; margin-top: 2px; text-align: left; }
-    .fa-line { color: var(--muted); font-size: 1rem; margin-top: 8px; text-align: left; }
-    .video-meta { color: var(--faint); font-size: 0.82rem; margin-top: 4px; font-variant-numeric: tabular-nums; }
-
-    /* ---------- Lists (podcasts, timeline) ---------- */
-    .list { list-style: none; }
-    .list li { display: flex; align-items: baseline; gap: 16px; padding: 10px 0; }
-    .list .when { flex: 0 0 64px; color: var(--faint); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
-    .list .what { flex: 1; min-width: 0; }
-    .list .src { color: var(--faint); font-size: 0.88rem; }
-    .list a { text-decoration: none; transition: color 0.15s ease; }
-    .list a:hover { color: var(--muted); }
-    .list .fa-title { font-family: var(--fa); }
-    .podcasts .list li { justify-content: space-between; }
-    .podcasts .arrow { color: var(--faint); font-size: 0.85rem; margin-left: 6px; }
-
-    .prose p { font-size: 1rem; }
-    .prose p + p { margin-top: 14px; }
-    .about .list { margin-top: 28px; }
-
-    /* ---------- Contact ---------- */
-    .contact-note { color: var(--muted); margin-bottom: 18px; }
-    .contact-links { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; }
-    .contact-links a {
-      font-size: 0.95rem; font-weight: 500; text-decoration: none;
-      transition: color 0.15s ease;
-    }
-    .contact-links a:hover { color: var(--muted); }
-    .contact-links a::after { content: ' ↗'; color: var(--faint); font-weight: 400; font-size: 0.85em; }
-
-    /* ---------- Footer ---------- */
-    .site-footer { padding: 80px 0 48px; color: var(--faint); font-size: 0.82rem; }
-    .site-footer .wrap { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
-    .site-footer a { text-decoration: none; }
-    .site-footer a:hover { color: var(--text); }
-
-    /* ---------- Reveal on scroll ---------- */
-    html.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    html.js .reveal.in { opacity: 1; transform: none; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition: none !important; }
-      html.js .reveal { opacity: 1; transform: none; }
-    }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width: 560px) {
-      .site-header nav { gap: 16px; }
-      .site-header nav .nav-about { display: none; }
-      .intro { padding-top: 48px; }
-      .video-grid { grid-template-columns: 1fr; }
-      .list .when { flex-basis: 48px; }
-      .podcasts .list li { flex-direction: column; gap: 0; }
-    }
-  </style>
+  <script src="site.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header" id="site-header">
-    <div class="wrap">
-      <a href="#" class="name-mark">Mehrzad Samadi</a>
-      <nav aria-label="Primary">
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Mehrzad Samadi, home">
+        <img src="assets/mark.svg" width="58" height="28" alt="">
+      </a>
+      <nav id="navigation" aria-label="Primary">
         <a href="#videos">Videos</a>
-        <a href="#about" class="nav-about">About</a>
+        <a href="#podcasts">Podcasts</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
-        <button id="theme-toggle" class="theme-toggle" aria-label="Switch color theme">
-          <svg class="icon-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-          </svg>
-          <svg class="icon-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+      </nav>
+      <div class="controls">
+        <button id="sound" aria-pressed="false" aria-labelledby="sound-label">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="sound-label">Sound off</span>
+        </button>
+        <button id="theme-toggle" aria-label="Switch color theme">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path class="sun" d="M11 0h2v4h-2zM11 20h2v4h-2zM0 11h4v2H0zM20 11h4v2h-4zM9 6h6v2h2v2h1v4h-1v2h-2v2H9v-2H7v-2H6v-4h1V8h2zM3 3h2v2h2v2H5V5H3zM17 17h2v2h2v2h-2v-2h-2zM19 3h2v2h-2v2h-2V5h2zM5 17h2v2H5v2H3v-2h2z"/>
+            <path class="moon" d="M9 2h5v2h-2v6h2v2h2v1h6v3h-2v3h-3v2h-2v1H8v-1H6v-2H4v-3H2V9h1V7h2V5h2V3h2z"/>
           </svg>
         </button>
-      </nav>
+        <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main">
-
-    <!-- ============ Intro ============ -->
     <section class="intro" aria-label="Introduction">
+      <div class="view">
+        <canvas aria-hidden="true" width="620" height="360"></canvas>
+        <button hidden class="disc" aria-label="Switch color theme"></button>
+      </div>
       <div class="wrap">
-        <div class="intro-head">
-          <div class="avatar">
-            <img src="mehrzad.jpeg" alt="Portrait of Mehrzad Samadi" width="64" height="64" fetchpriority="high">
-          </div>
-          <div>
-            <h1>Mehrzad Samadi</h1>
-            <p class="role">Generative AI at NVIDIA</p>
-          </div>
-        </div>
-        <p class="lede">
-          I work on generative AI at NVIDIA. Before that I co-founded <a href="#about">Parabricks</a>, which ran genome analysis on GPUs and was acquired by NVIDIA in 2020.
-        </p>
-        <p class="lede muted">
-          I also make videos in Persian about what is happening in AI: models, tools, agents, and the people building them.
-        </p>
-        <p class="fa-line" lang="fa" dir="rtl">هوش مصنوعی، به زبان فارسی</p>
+        <h1>Mehrzad<br>Samadi<span></span></h1>
+        <p>I work on generative AI at <strong>NVIDIA</strong>. I co&#8209;founded <a href="#about">Parabricks</a> and make videos about AI in Persian.</p>
         <div class="actions">
           <a class="btn" href="https://www.youtube.com/@mehrzad.samadi?sub_confirmation=1" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             Subscribe
           </a>
-          <a class="text-link" href="#videos">Latest videos &darr;</a>
+          <a href="https://www.linkedin.com/in/mehrzads" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm1.4 8h3.2v10.6H4.4zM6 4a1.88 1.88 0 1 0 .001 3.76A1.88 1.88 0 0 0 6 4zm3.8 5v10.6H13v-5.3c0-1.5.4-2.7 2.1-2.7 1.6 0 1.8 1.4 1.8 2.7v5.3h3.2v-6c0-3.1-1-4.9-4-4.9-1.7 0-2.6.9-3.2 1.8V9z"/></svg>
+          </a>
+          <a href="https://twitter.com/mehrzadsamadi" aria-label="X" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1 2h6.9l5.5 7.4L20 2h2.4l-7.9 8.8L23 22h-6.9l-6-8-7.2 8H.5L9 12.6zm3.6 1.7 12.4 16.6h2.4L7.1 3.7z"/></svg>
+          </a>
+          <a href="https://t.me/dlmehr" aria-label="Telegram" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10.4 21 3c1.2-.5 2.2-.1 1.9 1.7L19.7 20c-.2 1.2-1 1.4-2 .8l-6.1-4.5c-1-.7-.8-1.4-.2-2l7-6.6c.4-.4.1-.8-.4-.5L8 13.6c-.6.4-1.4.5-2.2.2L2 12.6c-1.6-.5-1.5-1.6 0-2.2Z"/></svg>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- ============ Videos ============ -->
-    <section id="videos" class="block reveal">
+    <section id="videos" class="block">
       <div class="wrap">
         <div class="block-head">
-          <h2>Latest videos</h2>
-          <a class="text-link" href="https://www.youtube.com/@mehrzad.samadi/videos" target="_blank" rel="noopener noreferrer">All 53 episodes &rarr;</a>
+          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h13v2h2v10h-2v2H2v-2H0V7h2zm16 5h2V8h2V6h2v12h-2v-2h-2v-2h-2z"/></svg>Latest videos</h2>
+          <a class="all" href="https://www.youtube.com/@mehrzad.samadi/videos" target="_blank" rel="noopener noreferrer">All 55 episodes ↗</a>
         </div>
 
-        <!--
-          TO UPDATE VIDEOS: see UPDATE_VIDEOS.md. Three cards: the newest one has class "featured".
-          Set data-id + both image URLs to the YouTube video ID, then the titles and meta line.
-        -->
+        <!-- TO UPDATE VIDEOS see UPDATE_VIDEOS.md -->
         <div class="video-grid">
-          <article class="video-card featured">
-            <button class="video-frame" data-id="CGhb-luAIIY" aria-label="Play video: 53. How Claude Code Works">
-              <img src="https://i.ytimg.com/vi/CGhb-luAIIY/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/CGhb-luAIIY/hqdefault.jpg'" alt="" loading="lazy">
-              <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-            </button>
-            <div class="video-body">
-              <h3>How Claude Code Works</h3>
-              <p class="video-fa" lang="fa" dir="rtl">کلاد کد چطور کار می‌کنه</p>
-              <p class="video-meta">Ep. 53 · November 2026</p>
-            </div>
-          </article>
-
           <article class="video-card">
-            <button class="video-frame" data-id="GaS7o7UdXeg" aria-label="Play video: 52. Modeling Reality, with Ashkan Mirzaei">
-              <img src="https://i.ytimg.com/vi/GaS7o7UdXeg/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/GaS7o7UdXeg/hqdefault.jpg'" alt="" loading="lazy">
-              <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-            </button>
-            <div class="video-body">
-              <h3>Modeling Reality, with Ashkan Mirzaei</h3>
-              <p class="video-fa" lang="fa" dir="rtl">مدل‌سازی واقعیت با اشکان میرزایی</p>
-              <p class="video-meta">Ep. 52 · November 2026</p>
-            </div>
+            <a class="video-frame" href="https://www.youtube.com/watch?v=La9PdJVf6XM" aria-label="Play episode 55, How to Speak in Public">
+              <img src="https://i.ytimg.com/vi/La9PdJVf6XM/maxresdefault.jpg" alt="" loading="lazy">
+            </a>
+            <p class="video-meta">Ep. 55 · December 2026</p>
+            <h3>How to Speak in Public</h3>
+            <p class="video-fa" lang="fa" dir="rtl">چطور حرفه‌ای سخنرانی کنیم؟</p>
           </article>
-
           <article class="video-card">
-            <button class="video-frame" data-id="7GNR3Ue7QFU" aria-label="Play video: 51. Beni: Camera Robot">
-              <img src="https://i.ytimg.com/vi/7GNR3Ue7QFU/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/7GNR3Ue7QFU/hqdefault.jpg'" alt="" loading="lazy">
-              <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-            </button>
-            <div class="video-body">
-              <h3>Beni: Camera Robot</h3>
-              <p class="video-fa" lang="fa" dir="rtl">بنی: ربات فیلم‌بردار</p>
-              <p class="video-meta">Ep. 51 · November 2026</p>
-            </div>
+            <a class="video-frame" href="https://www.youtube.com/watch?v=R5P8DIAV4lE" aria-label="Play episode 54, What Happened to Math?">
+              <img src="https://i.ytimg.com/vi/R5P8DIAV4lE/maxresdefault.jpg" alt="" loading="lazy">
+            </a>
+            <p class="video-meta">Ep. 54 · December 2026</p>
+            <h3>What Happened to Math?</h3>
+            <p class="video-fa" lang="fa" dir="rtl">چه اتفاقی برای ریاضی افتاد؟</p>
+          </article>
+          <article class="video-card">
+            <a class="video-frame" href="https://www.youtube.com/watch?v=CGhb-luAIIY" aria-label="Play episode 53, How Claude Code Works">
+              <img src="https://i.ytimg.com/vi/CGhb-luAIIY/maxresdefault.jpg" alt="" loading="lazy">
+            </a>
+            <p class="video-meta">Ep. 53 · November 2026</p>
+            <h3>How Claude Code Works</h3>
+            <p class="video-fa" lang="fa" dir="rtl">کلاد کد چطور کار می‌کنه</p>
           </article>
         </div>
+        <dialog aria-labelledby="playing-title">
+          <div class="player-head">
+            <strong id="playing-title"></strong>
+            <a id="playing" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+            <button aria-label="Close player">×</button>
+          </div>
+        </dialog>
       </div>
     </section>
 
     <!-- ============ Podcasts ============ -->
-    <section id="podcasts" class="block podcasts reveal">
+    <section id="podcasts" class="block podcasts">
       <div class="wrap">
         <div class="block-head">
-          <h2>Guest on podcasts</h2>
+          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 1h4v2h2v10h-2v2h-4v-2H8V3h2zM4 10h2v5h2v2h8v-2h2v-5h2v6h-2v2h-2v1h-3v2h4v2H7v-2h4v-2H8v-1H6v-2H4z"/></svg>Guest on podcasts</h2>
         </div>
         <ul class="list">
           <li>
@@ -394,13 +198,14 @@
     </section>
 
     <!-- ============ About ============ -->
-    <section id="about" class="block about reveal">
+    <section id="about" class="block about">
       <div class="wrap">
         <div class="block-head">
-          <h2>About</h2>
+          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v2h2v6h-2v2H9v-2H7V4h2zM6 14h12v2h3v6H3v-6h3z"/></svg>About</h2>
         </div>
+        <img class="portrait" src="mehrzad.jpeg" width="800" height="800" loading="lazy" alt="Mehrzad Samadi">
         <div class="prose">
-          <p>My PhD at the University of Michigan was about making GPUs easier to program and faster to run. I took that into genomics: Parabricks rebuilt genome analysis pipelines for GPUs, making them far faster and cheaper than the CPU tools labs were using.</p>
+          <p>My PhD at the University of Michigan was about making GPUs easier to program and faster to run. I took that into genomics. Parabricks rebuilt genome analysis pipelines for GPUs, making them far faster and cheaper than the CPU tools labs were using.</p>
           <p>NVIDIA acquired Parabricks in 2020. I led the team through the acquisition and grew it into NVIDIA's genomics platform, used by research labs and clinical teams around the world. Today I work on large language models and accelerated computing.</p>
         </div>
         <ol class="list">
@@ -413,10 +218,10 @@
     </section>
 
     <!-- ============ Contact ============ -->
-    <section id="contact" class="block reveal">
+    <section id="contact" class="block">
       <div class="wrap">
         <div class="block-head">
-          <h2>Contact</h2>
+          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 4h22v16H1zM3 6v2h3v2h3v2h6v-2h3V8h3V6h-3v2h-3v2H9V8H6V6z" fill-rule="evenodd"/></svg>Contact</h2>
         </div>
         <p class="contact-note">For speaking, podcasts, or collaborations, LinkedIn is the most reliable way to reach me. The Telegram channel gets new videos and notes first.</p>
         <ul class="contact-links">
@@ -433,56 +238,9 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>&copy; <span id="current-year">2026</span> Mehrzad Samadi</p>
-      <a href="#">Back to top &uarr;</a>
+      <a href="#top">Back to top &uarr;</a>
     </div>
   </footer>
-
-  <script>
-    document.getElementById('current-year').textContent = new Date().getFullYear();
-
-    // Theme toggle: an explicit choice is remembered; otherwise follow the system
-    const root = document.documentElement;
-    document.getElementById('theme-toggle').addEventListener('click', () => {
-      const dark = root.classList.toggle('dark');
-      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
-    });
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-      let stored = null;
-      try { stored = localStorage.getItem('theme'); } catch (err) {}
-      if (!stored) root.classList.toggle('dark', e.matches);
-    });
-
-    // Hairline under the sticky header once the page scrolls
-    const header = document.getElementById('site-header');
-    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    // Fade sections in as they enter the viewport
-    const reveals = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -8% 0px' });
-      reveals.forEach(el => io.observe(el));
-    } else {
-      reveals.forEach(el => el.classList.add('in'));
-    }
-
-    // Click-to-play video facades (loads the YouTube iframe only on demand)
-    document.querySelectorAll('.video-frame[data-id]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const iframe = document.createElement('iframe');
-        iframe.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.id + '?autoplay=1&rel=0';
-        iframe.title = btn.getAttribute('aria-label') || 'YouTube video';
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-        iframe.allowFullscreen = true;
-        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-        btn.replaceChildren(iframe);
-        btn.style.cursor = 'default';
-      }, { once: true });
-    });
-  </script>
 
   <!-- GoatCounter analytics (cookieless). Skipped on localhost / file previews. -->
   <script>
