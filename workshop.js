@@ -77,41 +77,14 @@ function drawBoard(canvas, { body, apple, score }) {
   }
 }
 
-function setupWorkshop(select, root, motion) {
-  const weather = select('.weather').getContext('2d');
+function setupWorkshop(select, motion) {
+  const steam = select('.steam').getContext('2d');
   function atmosphere(t) {
-    weather.clearRect(0, 0, 368, 267);
-    const dark = root.classList.contains('dark');
-    if (dark) {
-      weather.fillStyle = '#fff5bd';
-      for (const [x, y] of [
-        [134, 41],
-        [207, 32],
-        [184, 38],
-      ]) {
-        const n = Math.round(1 + Math.sin(t * 0.12 + x));
-        weather.fillRect(x - n, y, 2 * n + 1, 1);
-        weather.fillRect(x, y - n, 1, 2 * n + 1);
-      }
-    } else {
-      weather.fillStyle = '#181915';
-      for (const [x, y] of [
-        [132, 40],
-        [145, 44],
-        [150, 36],
-        [159, 40],
-      ]) {
-        const dx = Math.round(10 * Math.sin(t * 0.04 + x / 60));
-        const dy = Math.round(Math.sin(t * 0.46 + x) + 1);
-        weather.fillRect(x + dx, y, 2, 1);
-        weather.fillRect(x + dx - 2, y - dy, 2, 1);
-        weather.fillRect(x + dx + 2, y - dy, 2, 1);
-      }
-    }
+    steam.clearRect(0, 0, 368, 267);
     // A curl of steam over the coffee.
     for (let i = 0; i < 16; i++) {
-      weather.fillStyle = 'rgba(255,235,193,' + (0.75 - i * 0.045) + ')';
-      weather.fillRect(228 + Math.round(Math.sin(t * 0.24 - i * 0.45) * 1.6), 225 - i, 2, 1);
+      steam.fillStyle = 'rgba(255,235,193,' + (0.75 - i * 0.045) + ')';
+      steam.fillRect(228 + Math.round(Math.sin(t * 0.24 - i * 0.45) * 1.6), 225 - i, 2, 1);
     }
   }
   const explore = select('#explore');
@@ -169,7 +142,6 @@ function setupWorkshop(select, root, motion) {
     onScreen = entry.isIntersecting;
     monitor();
   }).observe(screen);
-  new MutationObserver(monitor).observe(root, { attributes: true, attributeFilter: ['class'] });
   motion.addEventListener('change', monitor);
   document.addEventListener('visibilitychange', monitor);
   for (const panel of document.querySelectorAll('dialog')) {

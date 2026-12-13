@@ -55,7 +55,7 @@
   </script>
 
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=5">
+  <link rel="stylesheet" href="site.css?v=6">
   <link rel="preconnect" href="https://i.ytimg.com">
 
   <script>
@@ -69,8 +69,8 @@
     })();
   </script>
 
-  <script src="workshop.js" defer></script>
-  <script src="site.js?v=4" defer></script>
+  <script src="workshop.js?v=6" defer></script>
+  <script src="site.js?v=6" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -128,41 +128,19 @@
         </div>
       </div>
       <div class="workshop" role="group" aria-label="Explore Mehrzad’s illustrated workshop">
-        <canvas aria-hidden="true" class="weather" width="368" height="267"></canvas>
+        <div class="devices" aria-hidden="true"></div>
+        <canvas aria-hidden="true" class="steam" width="368" height="267"></canvas>
         <button hidden id="explore" aria-pressed="false">
           <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 1h2v2h3v2h3v2h3v2h3v2h3v2h-7l4 6-4 2-4-7-6 5z"/></svg>
           <span>Explore<span> my desk</span></span>
         </button>
-        <svg class="medal-art" aria-hidden="true">
-          <symbol id="ribbon" viewBox="0 0 32 46">
-            <path fill="#211b1a" d="M1 0h30v6h-2v4h-2v4h-2v4h-3v4H10v-4H7v-4H5v-4H3V6H1z"/>
-            <path fill="currentColor" d="M3 2h26v4h-2v4h-2v4h-2v3h-5v3h-5v-3H9v-3H7v-4H5V6H3z"/>
-            <path fill="#211b1a" d="M12 2h8v3h-2v4h-2v4h-2V8h-2z"/>
-            <path fill="#fff2ce" d="M6 2h2v4h2v4h2v4h-2v-4H8V6H6zm18 0h2v4h-2v4h-2v4h-2v-4h2V6h2z"/>
-            <path fill="#211b1a" d="M10 16h12v2h4v2h3v4h2v4h1v7h-2v4h-3v3h-4v2h-4v1h-7v-1H8v-2H5v-3H2v-4H0v-9h2v-4h3v-3h5z"/>
-            <path fill="#d98422" d="M10 18h12v2h4v3h2v4h2v7h-2v4h-3v2h-4v2H11v-2H7v-2H4v-4H2v-8h2v-3h3v-3h3z"/>
-            <path fill="#ffd35f" d="M10 18h12v2h4v3h2v11h-3v4h-4v2H11v-2H6v-4H3v-8h2v-3h2v-3h3z"/>
-            <path fill="#fff6ba" d="M10 18h12v2H10zm-3 2h3v3H7zm-2 3h2v4H5zm-2 4h2v7H3z"/>
-          </symbol>
-        </svg>
-        <button class="spot medal record-medal" aria-label="Guinness World Record" data-panel="record">
-          <svg viewBox="0 0 32 46" aria-hidden="true">
-            <use href="#ribbon"/>
-            <path fill="#63401c" d="M15 21h2v3h2v3h6v2h-2v2h-2v3h1v3h-3v-2h-6v2h-3v-3h1v-3H9v-2H7v-2h6v-3h2z"/>
-          </svg>
-        </button>
-        <button class="spot medal ioi-medal" aria-label="IOI gold-level AI" data-panel="ioi">
-          <svg viewBox="0 0 32 46" aria-hidden="true">
-            <use href="#ribbon"/>
-            <path fill="#63401c" d="M11 24h3v3h-3v2H9v2h2v2h3v3h-3v-2H9v-2H7v-4h2v-2h2zm7 0h3v2h2v2h2v4h-2v2h-2v2h-3v-3h3v-2h2v-2h-2v-2h-3z"/>
-          </svg>
-        </button>
+        <button class="spot arcade" aria-label="Competitive coding" data-panel="ioi"></button>
+        <button class="spot medical" aria-label="Fast diagnosis" data-panel="record"></button>
         <button class="spot monitor" aria-label="Snake experiment" data-panel="experiment">
           <canvas width="128" height="96" aria-hidden="true"></canvas>
         </button>
         <button class="spot board" aria-label="My whiteboard" data-panel="lesson"></button>
         <button class="spot dna" aria-label="The Parabricks story" data-panel="company"></button>
-        <button class="spot disc" aria-label="Switch color theme"></button>
         <button class="spot shelf" aria-label="How to read a paper" data-panel="reading"></button>
         <button class="spot gpu" aria-label="GPU videos" data-panel="gpu-videos"></button>
         <a class="spot mic" aria-label="Podcasts" href="#podcasts"></a>
@@ -219,9 +197,11 @@
 
     <dialog id="record" class="note" aria-labelledby="record-title">
       <button class="close" aria-label="Close">×</button>
-      <h2 id="record-title">A genome in 5 hours and 2 minutes</h2>
-      <p>In 2021, I worked with Euan Ashley and his team at Stanford on a project that set a <strong>Guinness World Record</strong> for the fastest DNA sequencing technique.</p>
+      <h2 id="record-title">A diagnosis in 7 hours and 18 minutes</h2>
+      <p>In 2021, I worked with Euan Ashley and his team at Stanford to help doctors diagnose rare genetic diseases in critically ill patients faster.</p>
+      <p>In one case, the team sequenced a patient’s genome in <strong>5 hours and 2 minutes</strong>, setting a Guinness World Record. Including the time to interpret the results, the team reached a diagnosis in <strong>7 hours and 18 minutes</strong>.</p>
       <div class="references">
+        <a href="https://med.stanford.edu/news/all-news/2022/01/dna-sequencing-technique.html">The patients’ stories at Stanford Medicine</a>
         <a href="https://www.guinnessworldrecords.com/news/commercial/2022/5/a-new-frontier-fastest-ever-dna-sequencing-technique-achieved-702401">Guinness World Records and team photo</a>
       </div>
     </dialog>
@@ -240,9 +220,9 @@
 
     <dialog id="ioi" class="note" aria-labelledby="ioi-title">
       <button class="close" aria-label="Close">×</button>
-      <h2 id="ioi-title">Could our AI score gold?</h2>
-      <p>At NVIDIA, we trained Nemotron to solve competitive programming problems. During the 2026 International Olympiad in Informatics (IOI), we ran it alongside the contestants, with the same time limits, submission rules and no internet access.</p>
-      <p>Our run was unofficial. When the IOI team graded our solutions, Nemotron’s score was above both the gold-medal threshold and the top contestant’s score.</p>
+      <h2 id="ioi-title">Competitive coding with AI</h2>
+      <p>At NVIDIA, we trained Nemotron to solve competitive programming problems. We built GenCorrect so the model could try several solutions, test them and use the feedback to revise its code.</p>
+      <p>We ran our system unofficially alongside contestants at the 2026 International Olympiad in Informatics (IOI). With the same time limits, submission rules and no internet access, it scored above both the gold-medal threshold and the top contestant.</p>
       <h3>IOI 2026 scores out of 600</h3>
       <dl class="scores" aria-label="IOI 2026 scores out of 600">
         <dt>Our Nemotron model</dt><dd style="--score: 535.4">535.4</dd>

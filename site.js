@@ -2,8 +2,7 @@ const root = document.documentElement;
 const select = (selector) => document.querySelector(selector);
 const theme = select('#theme-toggle');
 const disc = select('.light');
-const windowButton = select('.disc');
-windowButton.addEventListener('click', () => theme.click());
+
 disc.addEventListener('click', () => theme.click());
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,7 +11,6 @@ select('#current-year').textContent = new Date().getFullYear();
 function setTheme(dark) {
   root.classList.toggle('dark', dark);
   theme.setAttribute('aria-label', dark ? 'Switch to day' : 'Switch to night');
-  windowButton.setAttribute('aria-label', theme.getAttribute('aria-label'));
   disc.setAttribute('aria-label', theme.getAttribute('aria-label'));
   select('meta[name="theme-color"]').content = dark ? '#151820' : '#f8f6ed';
   drawScene();
@@ -230,4 +228,4 @@ new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   animate();
 }).observe(canvas);
-setupWorkshop(select, root, motion);
+setupWorkshop(select, motion);
