@@ -8,6 +8,51 @@ const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 select('#current-year').textContent = new Date().getFullYear();
 
+// Only the public timestamp is fetched here. The API token stays in GitHub Actions.
+const availability = select('#availability');
+const snapshot = 'https://raw.githubusercontent.com/mehrzads/webpage/availability/next.json';
+const minute = 60000;
+let expires = 0;
+let lastCheck = 0;
+
+async function showAvailability() {
+  if (!availability || document.hidden) return;
+  const now = Date.now();
+  if (now >= expires) availability.replaceChildren();
+  if (now - lastCheck < 5 * minute) return;
+  lastCheck = now;
+  try {
+    const response = await fetch(snapshot, { credentials: 'omit', signal: AbortSignal.timeout(8000) });
+    if (!response.ok) return;
+    const { checkedAt, next } = await response.json();
+    const checked = Date.parse(checkedAt);
+    const deadline = checked + 60 * minute;
+    if (!Number.isFinite(checked) || deadline <= Date.now() || checked > Date.now() + minute) return;
+    const line = document.createElement('small');
+    if (next === null) {
+      line.textContent = 'No openings in the next 14 days';
+      expires = deadline;
+    } else {
+      const time = Date.parse(next);
+      if (!Number.isFinite(time) || time <= Date.now() || time > checked + 14 * 86400000 + minute) return;
+      const slot = document.createElement('time');
+      slot.dateTime = new Date(time).toISOString();
+      slot.textContent = new Intl.DateTimeFormat(undefined, {
+        weekday: 'short', month: 'short', day: 'numeric',
+        hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
+      }).format(time);
+      line.append('Next available: ', slot);
+      expires = Math.min(deadline, time);
+    }
+    availability.replaceChildren(line);
+  } catch {
+    // The booking button always opens the live calendar, even if the snapshot fails.
+  }
+}
+showAvailability();
+setInterval(showAvailability, minute);
+document.addEventListener('visibilitychange', showAvailability);
+
 function setTheme(dark) {
   root.classList.toggle('dark', dark);
   theme.setAttribute('aria-label', dark ? 'Switch to day' : 'Switch to night');
