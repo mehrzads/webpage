@@ -1,0 +1,57 @@
+name: Refresh Calendly availability
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '4,14,24,34,44,54 * * * *'
+  push:
+    branches: [main]
+    paths: [.github/availability.mjs, .github/workflows/availability.yml]
+
+permissions:
+  contents: write
+concurrency: refresh-calendly
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check configuration
+        id: config
+        env:
+          TOKEN: ${{ secrets.CALENDLY_TOKEN }}
+        run: |
+          if [[ -n "$TOKEN" ]]; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          else
+            echo '::notice::Add the CALENDLY_TOKEN repository secret to enable availability.'
+          fi
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: steps.config.outputs.ready == 'true'
+      - name: Read previous snapshot
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          if git ls-remote --exit-code origin refs/heads/availability; then
+            git fetch --depth=1 origin refs/heads/availability
+            git show FETCH_HEAD:next.json > next.json
+          fi
+      - name: Find the earliest opening
+        if: steps.config.outputs.ready == 'true'
+        env:
+          CALENDLY_TOKEN: ${{ secrets.CALENDLY_TOKEN }}
+        run: node .github/availability.mjs
+      - name: Publish only the snapshot on a separate data branch
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          blob=$(git hash-object -w next.json)
+          tree=$(printf '100644 blob %s\tnext.json\n' "$blob" | git mktree)
+          parents=()
+          if git rev-parse --verify -q FETCH_HEAD:next.json >/dev/null; then
+            if [[ "$tree" == "$(git rev-parse FETCH_HEAD^{tree})" ]]; then exit 0; fi
+            parents=(-p FETCH_HEAD)
+          fi
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m 'Refresh next appointment')
+          git push origin "$commit:refs/heads/availability"
